@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mukhtar Kabir Bello | Portfolio</title>
+    <style>
+        /* Modern Reset & CSS Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg-color: #0f172a;
+            --secondary-bg: #1e293b;
+            --accent-color: #38bdf8;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid #334155;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Sections General */
+        section {
+            padding: 8rem 2rem 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background-color: var(--accent-color);
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding-top: 4rem;
+        }
+
+        .hero h3 {
+            color: var(--accent-color);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+            padding: 0.8rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            background-color: #7dd3fc;
+        }
+
+        /* About & Education Grid */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .info-card {
+            background-color: var(--secondary-bg);
+            padding: 2.5rem;
+            border-radius: 10px;
+            border: 1px solid #334155;
+        }
+
+        .info-card h3 {
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .info-list {
+            list-style: none;
+        }
+
+        .info-list li {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .info-list strong {
+            color: var(--accent-color);
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background-color: var(--secondary-bg);
+            padding: 2rem 1rem;
+            text-align: center;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .skill-card:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+
+        /* Experience & Projects Timeline/Grid */
+        .experience-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .timeline-item {
+            background-color: var(--secondary-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .timeline-item h3 {
+            color: var(--text-color);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .timeline-item .duration {
+            color: var(--accent-color);
+            font-size: 1rem;
+        }
+
+        .timeline-item .company {
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background-color: var(--secondary-bg);
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-card h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .project-tags {
+            margin-top: 1.5rem;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .project-tags span {
+            background-color: #334155;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        /* Gallery & Certificates */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            background-color: var(--secondary-bg);
+            border: 1px solid #334155;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            max-height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-caption {
+            padding: 1.2rem;
+            font-size: 0.95rem;
+            text-align: center;
+            background-color: var(--secondary-bg);
+        }
+
+        /* Certificate Custom Verification Link Styling */
+        .cert-link {
+            display: inline-block;
+            margin-top: 0.8rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            word-break: break-all;
+            border: 1px dashed var(--accent-color);
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .cert-link:hover {
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+        }
+
+        /* Admin Panel Styles */
+        .admin-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .admin-table-container {
+            width: 100%;
+            overflow-x: auto;
+            background-color: var(--secondary-bg);
+            border-radius: 8px;
+            border: 1px solid #334155;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        .admin-table th, .admin-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #334155;
+        }
+
+        .admin-table th {
+            background-color: #1e293b;
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .admin-table tbody tr:hover {
+            background-color: #334155;
+        }
+
+        .clear-btn {
+            background-color: #ef4444;
+            color: #f8fafc;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .clear-btn:hover {
+            background-color: #dc2626;
+        }
+
+        /* Suggestions Form */
+        .suggest-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--secondary-bg);
+            padding: 2.5rem;
+            border-radius: 10px;
+            border: 1px solid #334155;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: var(--bg-color);
+            border: 1px solid #334155;
+            border-radius: 5px;
+            color: var(--text-color);
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+            padding: 0.8rem;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #7dd3fc;
+        }
+
+        /* Contact Section & Socials */
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            background-color: var(--secondary-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 1.2rem;
+            transition: background-color 0.3s;
+        }
+
+        .contact-item:hover {
+            background-color: #334155;
+        }
+
+        .social-media-container {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-icon {
+            color: var(--text-color);
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .social-icon:hover {
+            color: var(--accent-color);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid #334155;
+            color: var(--text-muted);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .nav-links { display: none; } 
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="nav-container">
+            <a href="#" class="logo">DDT Technology</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#certificates">Certifications</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#suggest">Feedback</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#admin">Admin Panel</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h3>Hi, my name is</h3>
+        <h1>Mukhtar Kabir Bello.</h1>
+        <p>A passionate Computer Science student and aspiring Software Engineer specializing in building clean, functional digital experiences.</p>
+        <a href="#contact" class="cta-btn">Get In Touch</a>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">Profile & Education</h2>
+        <div class="about-grid">
+            <div class="info-card">
+                <h3>Personal Background</h3>
+                <ul class="info-list">
+                    <li><strong>Birthplace:</strong> Dandago, Gwale LGA, Kano State</li>
+                    <li><strong>Current Focus:</strong> Full-stack development & systems programming</li>
+                    <li><strong>Certifications:</strong> 2 Professional Certificates Obtained</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h3>Academic Details</h3>
+                <ul class="info-list">
+                    <li><strong>University:</strong> Northwest University Kano</li>
+                    <li><strong>Department:</strong> Computer Science</li>
+                    <li><strong>Level:</strong> 200 Level</li>
+                    <li><strong>Matric No:</strong> UG/24/CSC/1038</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-card" style="color: #e34c26;">HTML</div>
+            <div class="skill-card" style="color: #264de4;">CSS</div>
+            <div class="skill-card" style="color: #f0db4f;">JavaScript</div>
+            <div class="skill-card" style="color: #a8b9cc;">C Programming</div>
+            <div class="skill-card" style="color: #306998;">Python</div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2 class="section-title">Work & Leadership Experience</h2>
+        <div class="experience-timeline">
+            <div class="timeline-item">
+                <h3><span>Open Source Contributor</span> <span class="duration">2025 - Present</span></h3>
+                <div class="company">GitHub Community</div>
+                <p>Collaborating on regional and global technology initiatives, fixing bugs, and enhancing script documentation for local web projects.</p>
+            </div>
+            <div class="timeline-item">
+                <h3><span>Peer Tutor (Computer Science)</span> <span class="duration">2024 - Present</span></h3>
+                <div class="company">Northwest University Kano</div>
+                <p>Organizing study sessions for 100 Level students in basic logic structures, introductory C programming, and hardware essentials.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="project-grid">
+            <div class="project-card">
+                <div>
+                    <h3>Student Management CLI</h3>
+                    <p>A native C language system designed to store, manage, and calculate grades for university student clusters securely via terminal input.</p>
+                </div>
+                <div class="project-tags">
+                    <span>C Language</span>
+                    <span>Algorithms</span>
+                </div>
+            </div>
+            <div class="project-card">
+                <div>
+                    <h3>Personal Portfolio Platform</h3>
+                    <p>A fast, modern responsive presentation website explicitly displaying professional skillsets, gallery logs, and project milestones.</p>
+                </div>
+                <div class="project-tags">
+                    <span>HTML5</span>
+                    <span>CSS3</span>
+                    <span>JavaScript</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certificates">
+        <h2 class="section-title">Certifications</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="Screenshot_20260706-230549.png" alt="Legacy Responsive Web Design V8 Certification by freeCodeCamp">
+                <div class="gallery-caption">
+                    <strong>Legacy Responsive Web Design V8</strong><br>
+                    Issued by freeCodeCamp.org &bull; July 6, 2026
+                    <br>
+                    <a href="https://freecodecamp.org/certification/fcc-a8c52c40-7a6a-4bb0-a27d-8cf459dd6749/responsive-web-design" target="_blank" class="cert-link">
+                        🔗 Verify Certificate Link
+                    </a>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="software-engineering-certificate.png" alt="Foundations of Software Engineering Certificate">
+                <div class="gallery-caption">
+                    <strong>Foundations of Software Engineering</strong><br>
+                    Issued by Industry Partner Organization
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2 class="section-title">Campus & Project Gallery</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <!-- Using your first uploaded building image -->
+                <img src="campus-building-1.jpg" alt="University Campus Building">
+                <div class="gallery-caption">Campus Main Building</div>
+            </div>
+            <div class="gallery-item">
+                <!-- Using your second uploaded building image -->
+                <img src="campus-building-2.jpg" alt="University Senate Building">
+                <div class="gallery-caption">Senate Building</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="suggest">
+        <h2 class="section-title">Suggestions & Feedback</h2>
+        <div class="suggest-form">
+            <form action="#" method="POST">
+                <div class="form-group">
+                  <label for="name">Name</label>
+                    <input type="text" id="name" required placeholder="Your full name">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required placeholder="Your email address">
+                </div>
+                <div class="form-group">
+                    <label for="message">Your Suggestion</label>
+                    <textarea id="message" rows="5" required placeholder="Drop a tip, review, or project suggestion here..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Submit Suggestion</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Let's Connect</h2>
+        <div class="contact-container">
+            <p>I am always open to discussing new projects, opportunities, or academic collaborations.</p>
+            <div class="contact-methods">
+                <a href="mailto:mukhtarkabir556@gmail.com" class="contact-item">
+                    📧 mukhtarkabir556@gmail.com
+                </a>
+                <a href="tel:09024268738" class="contact-item">
+                    📞 09024268738
+                </a>
+            </div>
+            
+            <div class="social-media-container">
+                <a href="https://github.com" target="_blank" class="social-icon" title="GitHub">📁 GitHub</a>
+                <a href="https://linkedin.com" target="_blank" class="social-icon" title="LinkedIn">💼 LinkedIn</a>
+                <a href="https://twitter.com" target="_blank" class="social-icon" title="Twitter/X">🐦 Twitter/X</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="admin">
+        <h2 class="section-title">Admin Panel</h2>
+        <div style="max-width: 1000px; margin: 0 auto;">
+            <div class="admin-controls">
+                <p style="color: var(--text-muted);">
+                    Tracking users entering this web profile (persisted locally using <code>localStorage</code>).
+                </p>
+                <button class="clear-btn" onclick="clearVisitorLogs()">Clear Logs</button>
+            </div>
+            <div class="admin-table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Visitor #</th>
+                            <th>Timestamp Logged</th>
+                            <th>Browser Engine</th>
+                            <th>Operating System / Platform</th>
+                        </tr>
+                    </thead>
+                    <tbody id="visitor-log-rows">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Mukhtar Kabir Bello. Built with HTML, CSS & JS.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            logNewVisitor();
+            displayVisitorLogs();
+        });
+
+        function logNewVisitor() {
+            let systemLogs = JSON.parse(localStorage.getItem("portfolio_visitor_logs")) || [];
+            
+            const userAgentString = navigator.userAgent;
+            let browserDetected = "Unknown Browser";
+            if (userAgentString.includes("Chrome") && !userAgentString.includes("Chromium")) browserDetected = "Google Chrome";
+            else if (userAgentString.includes("Safari") && !userAgentString.includes("Chrome")) browserDetected = "Apple Safari";
+            else if (userAgentString.includes("Firefox")) browserDetected = "Mozilla Firefox";
+            else if (userAgentString.includes("Edge")) browserDetected = "Microsoft Edge";
+
+            const operatingSystem = navigator.platform || "Unknown OS";
+            const exactTimestamp = new Date().toLocaleString();
+
+            const singleVisit = {
+                visitId: "MKB-" + Math.floor(100000 + Math.random() * 900000),
+                timestamp: exactTimestamp,
+                browser: browserDetected,
+                os: operatingSystem
+            };
+
+            if (systemLogs.length > 0) {
+                const absoluteLastLog = systemLogs[systemLogs.length - 1];
+                if (absoluteLastLog.browser === singleVisit.browser && absoluteLastLog.os === singleVisit.os) {
+                    const lastTime = new Date(absoluteLastLog.timestamp).getTime();
+                    const currTime = new Date(singleVisit.timestamp).getTime();
+                    if (currTime - lastTime < 2500) return; 
+                }
+            }
+
+            systemLogs.push(singleVisit);
+            
+            if (systemLogs.length > 30) {
+                systemLogs.shift();
+            }
+
+            localStorage.setItem("portfolio_visitor_logs", JSON.stringify(systemLogs));
+        }
+
+        function displayVisitorLogs() {
+            const containerTableBody = document.getElementById("visitor-log-rows");
+            let systemLogs = JSON.parse(localStorage.getItem("portfolio_visitor_logs")) || [];
+            
+            containerTableBody.innerHTML = "";
+
+            if (systemLogs.length === 0) {
+                containerTableBody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--text-muted); padding: 2rem;">No logs available yet.</td></tr>`;
+                return;
+            }
+
+            systemLogs.reverse().forEach(log => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td style="font-weight: bold; color: var(--accent-color);">${log.visitId}</td>
+                    <td>${log.timestamp}</td>
+                    <td>${log.browser}</td>
+                    <td><span style="background-color: #334155; padding: 0.2rem 0.5rem; border-radius:4px; font-size:0.85rem;">${log.os}</span></td>
+                `;
+                containerTableBody.appendChild(tr);
+            });
+        }
+
+        function clearVisitorLogs() {
+            if (confirm("Are you sure you want to wipe out all recorded visitor logs?")) {
+                localStorage.removeItem("portfolio_visitor_logs");
+                displayVisitorLogs();
+            }
+        }
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mukhtar Kabir Bello | Portfolio</title>
+    <style>
+        /* Modern Reset & CSS Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg-color: #0f172a;
+            --secondary-bg: #1e293b;
+            --accent-color: #38bdf8;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid #334155;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Sections General */
+        section {
+            padding: 8rem 2rem 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background-color: var(--accent-color);
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding-top: 4rem;
+        }
+
+        .hero h3 {
+            color: var(--accent-color);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin
